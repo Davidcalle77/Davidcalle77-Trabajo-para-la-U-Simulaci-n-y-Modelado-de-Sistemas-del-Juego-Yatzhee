@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Yahtzee - Monte Carlo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Barlow:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<h1>YAHTZEE</h1>
+<div class="subtitle">Monte Carlo &mdash; 2 Jugadores</div>
+
+<div class="game-wrap">
+  <!-- Jugador 1 -->
+  <div class="panel" id="p1-panel">
+    <h3>&#9670; Jugador 1 - Juan David Calle</h3>
+    <div id="p1-score-display" class="score-display p1-color">0 pts</div>
+    <table class="score-table">
+      <thead><tr><th style="text-align:left">Categoría</th><th>J1</th><th>J2</th></tr></thead>
+      <tbody id="score-body"></tbody>
+    </table>
+  </div>
+
+  <!-- Centro -->
+  <div class="center-col">
+    <div class="panel dice-section">
+      <h3>&#9670; Dados</h3>
+      <div class="status-bar">
+        Turno de <span id="cur-player-badge" class="player-badge p1-badge">Jugador 1</span>
+      </div>
+      <div class="roll-count">Lanzamientos restantes:</div>
+      <div class="rolls-left">
+        <div class="roll-dot active" id="dot0"></div>
+        <div class="roll-dot active" id="dot1"></div>
+        <div class="roll-dot active" id="dot2"></div>
+      </div>
+      <div class="dice-row" id="dice-row"></div>
+      <p class="dice-hint">Haz clic en un dado para guardarlo (borde dorado)</p>
+      <div class="btn-row">
+        <button class="btn primary" id="roll-btn" onclick="rollDice()">&#127922; Lanzar</button>
+        <button class="btn btn-sm" id="keep-all-btn" onclick="keepAll()" disabled>Guardar todo</button>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h3>&#9670; Análisis Monte Carlo (N=10,000)</h3>
+      <div id="prob-content">
+        <p class="empty-msg">Lanza los dados para ver las probabilidades</p>
+      </div>
+      <div class="hint-box" id="hint-box">
+        Presiona <strong>Lanzar</strong> para comenzar el turno.
+      </div>
+    </div>
+
+    <div class="panel">
+      <h3>&#9670; Registro de Partida</h3>
+      <div class="log" id="game-log"></div>
+    </div>
+
+    <div class="panel">
+      <h3>&#9670; Estadísticas de Sesión</h3>
+      <div class="stats-grid">
+        <div class="stat-box"><span class="stat-num" id="stat-rolls">0</span><span class="stat-lbl">Lanzamientos</span></div>
+        <div class="stat-box"><span class="stat-num" id="stat-yahtzees">0</span><span class="stat-lbl">Yahtzees</span></div>
+        <div class="stat-box"><span class="stat-num" id="stat-avg">0.00</span><span class="stat-lbl">Prom. dado</span></div>
+        <div class="stat-box"><span class="stat-num" id="stat-turns">0</span><span class="stat-lbl">Turnos</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Jugador 2 -->
+  <div class="panel" id="p2-panel">
+    <h3>&#9670; Jugador 2 - Edinson Mena</h3>
+    <div id="p2-score-display" class="score-display p2-color">0 pts</div>
+    <div class="p2-cats">
+      <div class="p2-label">Categorías anotadas:</div>
+      <div id="p2-cat-list"><span class="empty-msg">Sin puntos aún</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- Pantalla de victoria -->
+<div class="win-screen" id="win-screen">
+  <div class="win-card">
+    <div class="win-trophy">&#127942;</div>
+    <div class="win-title" id="win-title">¡Ganador!</div>
+    <div class="win-sub" id="win-sub">Partida finalizada</div>
+    <div class="win-scores" id="win-scores"></div>
+    <button class="btn primary" onclick="newGame()">Nuevo Juego</button>
+  </div>
+</div>
+
+<script src="montecarlo.js"></script>
+<script src="game.js"></script>
+<script src="ui.js"></script>
+<script>
+  newGame();
+</script>
+</body>
+</html>
