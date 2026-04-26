@@ -52,7 +52,7 @@ function newGame() {
   renderDice();
   updateUI();
   clearLog();
-  addLog('🎲 Nuevo juego iniciado — ¡Buena suerte!', 'gold');
+  addLog(' Nuevo juego iniciado — ¡Buena suerte!', 'gold');
 }
 
 // ── Acciones del jugador ─────────────────────
@@ -192,7 +192,7 @@ function endGame() {
     `Jugador 1: <strong>${s0} pts</strong><br>Jugador 2: <strong>${s1} pts</strong>`;
   document.getElementById('win-screen').classList.add('show');
 
-  addLog(`🏁 Partida terminada — ${winTitle}`, 'gold');
+  addLog(` Partida terminada — ${winTitle}`, 'gold');
 }
 
 // ── Puntuación ────────────────────────────────
